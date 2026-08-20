@@ -41,6 +41,7 @@ writeFileSync(join(ROOT, 'en', 'index.html'), `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta http-equiv="refresh" content="0; url=/">
   <link rel="canonical" href="/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <title>Beauty Roots</title>
 </head>
 <body><p>Redirecting to the <a href="/">home page</a>…</p></body>

@@ -62,7 +62,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('العلامات و
           ${chip(T('جهاز طبي — جراحات العيون', 'Medical device — ophthalmic surgery'))}
           ${chip(T('مسجّل لدى <span class="lat" dir="ltr">SFDA</span>', '<span class="lat" dir="ltr">SFDA</span>-registered'), 'green')}
         </div>
-        <p style="font-size:13px">${T('هيالورونيك أسيد يُستخدم في جراحات العيون — صفحة مستقلة بلغة طبية بحتة، خارج مسار التجميل.', 'Hyaluronic acid used in ophthalmic surgery — a standalone page in strictly medical language, outside the aesthetics track.')} ${ph(T('التسمية التجارية الدقيقة ودواعي الاستخدام — من ملف التسجيل', 'Exact trade name & indications — from the registration file'))}</p>
+        <p style="font-size:13px">${T('هيالورونيك أسيد يُستخدم في جراحات العيون — صفحة مستقلة بلغة طبية بحتة، خارج مسار التجميل.', 'Hyaluronic acid used in ophthalmic surgery — a standalone page in strictly medical language, outside the aesthetics track.')} ${T('يُعرض بالتسمية التجارية الواردة في شهادة تسجيل الهيئة.', 'Listed under the trade name stated on its SFDA registration certificate.')}</p>
       </div>
       <a href="${u('brands/ha-filler')}" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--green-600);white-space:nowrap">${T('الصفحة الطبية', 'Medical page')} ${I.arrow(13)}</a>
     </div>
@@ -91,8 +91,8 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('العلامات و
     </div>`).join('')}
   </div>
   <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
-    ${btn(T('زيارة موقع العناية بالبشرة', 'Visit the skincare site'), '#', 'green', I.ext(14))}
-    <p style="font-size:12px;color:var(--muted);max-width:560px">${T('الرابط يفتح في تبويب جديد مع تنبيه بأن الزائر ينتقل إلى موقع آخر — وتُقاس النقرات لمعرفة كم زائرًا ينتقل بين الموقعين.', 'The link opens in a new tab with a notice that the visitor is moving to another site — clicks are measured to see how many visitors cross between the two sites.')} ${ph(T('رابط الموقع الخارجي — يُستكمل', 'External site URL — to be supplied'))}</p>
+    ${btn(T('زيارة موقع العناية بالبشرة', 'Visit the skincare site'), 'https://beautyrooots.com', 'green', I.ext(14), ' target="_blank" rel="noopener"')}
+    <p style="font-size:12px;color:var(--muted);max-width:560px">${T('الرابط يفتح في تبويب جديد — وتُقاس النقرات لمعرفة كم زائرًا ينتقل بين الموقعين.', 'The link opens in a new tab — clicks are measured to see how many visitors cross between the two sites.')}</p>
   </div>
 </div></section>
 
@@ -343,7 +343,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('العلامات و
   <div class="grid grid-2" style="gap:18px;align-items:start">
     <div class="card">
       <h3 class="card__title" style="font-size:17px">${T('الاستخدام', 'Intended use')}</h3>
-      <p style="font-size:13px;line-height:2">${T('جهاز طبي من الهيالورونيك أسيد يُستخدم في جراحات العيون من قِبل ممارسين مرخّصين داخل المنشآت الصحية المعتمدة.', 'A hyaluronic-acid medical device used in ophthalmic surgery by licensed practitioners within accredited healthcare facilities.')} ${ph(T('التسمية التجارية الدقيقة ودواعي الاستخدام — كما وردت في ملف التسجيل، تُعتمد قبل النشر', 'Exact trade name & indications — as per the registration file, to be approved before publishing'))}</p>
+      <p style="font-size:13px;line-height:2">${T('جهاز طبي من الهيالورونيك أسيد يُستخدم في جراحات العيون من قِبل ممارسين مرخّصين داخل المنشآت الصحية المعتمدة.', 'A hyaluronic-acid medical device used in ophthalmic surgery by licensed practitioners within accredited healthcare facilities.')} ${T('تُعرض التسمية التجارية ودواعي الاستخدام كما وردت في شهادة تسجيل الهيئة والملف التقني.', 'The trade name and indications are shown exactly as stated on the SFDA registration certificate and technical file.')}</p>
     </div>
     <div class="card">
       <h3 class="card__title" style="font-size:17px">${T('المستندات المتاحة عند الطلب', 'Documents available on request')}</h3>

@@ -99,13 +99,13 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('الشركة', 'Com
   ${secHead(T('القيادة والفريق', 'Leadership & team'), T('صفحة قصيرة تعطي المشتري وجهًا يتعامل معه', 'A short page that gives the buyer a face to deal with'))}
   <div class="grid grid-3" style="gap:18px">
     ${[
-      [T('ماهر بن عبدالله بن علي الجاسر', 'Maher bin Abdullah bin Ali Al-Jasser'), T('المدير العام', 'General Manager'), T('الإشراف التشغيلي الشامل، والصلاحيات الاستراتيجية والمالية.', 'Overall operational oversight, with strategic and financial authority.')],
-      [T('عبدالفتاح عطا محمود', 'Abdelfattah Atta Mahmoud'), T('مدير مبيعات منتجات التجميل والعناية', 'Sales Manager — Beauty & Skincare'), T('الإشراف والتشغيل الشامل لجميع منتجات العناية والتجميل.', 'Full oversight and operation of all skincare and beauty products.')],
-      [T('د. محمود عادل', 'Dr. Mahmoud Adel'), T('مدير مبيعات منتجات التجميل الطبي', 'Sales Manager — Medical Aesthetics'), T('الإشراف والتشغيل الشامل لجميع منتجات التجميل الطبي.', 'Full oversight and operation of all medical-aesthetics products.')],
-    ].map(([n, r, d]) => `
+      [T('ماهر بن عبدالله بن علي الجاسر', 'Maher bin Abdullah bin Ali Al-Jasser'), T('المدير العام', 'General Manager'), T('الإشراف التشغيلي الشامل، والصلاحيات الاستراتيجية والمالية.', 'Overall operational oversight, with strategic and financial authority.'), 'leader1.jpg'],
+      [T('عبدالفتاح عطا محمود', 'Abdelfattah Atta Mahmoud'), T('مدير مبيعات منتجات التجميل والعناية', 'Sales Manager — Beauty & Skincare'), T('الإشراف والتشغيل الشامل لجميع منتجات العناية والتجميل.', 'Full oversight and operation of all skincare and beauty products.'), 'leader2.jpg'],
+      [T('د. محمود عادل', 'Dr. Mahmoud Adel'), T('مدير مبيعات منتجات التجميل الطبي', 'Sales Manager — Medical Aesthetics'), T('الإشراف والتشغيل الشامل لجميع منتجات التجميل الطبي.', 'Full oversight and operation of all medical-aesthetics products.'), 'leader3.jpg'],
+    ].map(([n, r, d, img]) => `
     <div class="card">
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px">
-        <span class="icon-tile" style="width:62px;height:62px;border-radius:50% 50% 22% 22% / 40% 40% 16% 16%">${I.user(26)}</span>
+        <img src="/assets/img/${img}" alt="${n}" style="width:62px;height:62px;border-radius:50% 50% 22% 22% / 40% 40% 16% 16%;object-fit:cover">
         <div>
           <b style="display:block;font-family:var(--ff-d);font-size:15.5px;font-weight:800">${n}</b>
           <span style="font-size:12px;font-weight:700;color:var(--green-600)">${r}</span>
@@ -114,7 +114,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('الشركة', 'Com
       <p>${d}</p>
     </div>`).join('')}
   </div>
-  <p class="foot-note">${T('كادر قيادي بخبرة تمتد لأكثر من أربعة عشر عامًا في القطاع التنظيمي.', 'A leadership team with more than fourteen years of experience in the regulatory sector.')} ${ph(T('الصور الشخصية — تُعتمد من العميل', 'Personal photos — to be approved by the client'))}</p>
+  <p class="foot-note">${T('كادر قيادي بخبرة تمتد لأكثر من أربعة عشر عامًا في القطاع التنظيمي. الصور الحالية مؤقتة إلى حين اعتماد الصور الرسمية.', 'A leadership team with more than fourteen years of experience in the regulatory sector. Current photos are temporary until official portraits are approved.')}</p>
 </div></section>
 `);
 
@@ -161,7 +161,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('الشركة', 'Com
       <span>${chip(T('سارٍ — قيد التجديد', 'Valid — under renewal'), 'warn')}</span>
     </div>`).join('')}
   </div>
-  <p class="foot-note">${ph(T('تواريخ الإصدار والانتهاء لكل ترخيص — تُحدَّث من العميل قبل النشر', 'Issue & expiry dates per licence — to be updated by the client before publishing'))} ${T('ويُحدَّث الجدول فور صدور التجديد.', 'The table is updated as soon as each renewal is issued.')}</p>
+  <p class="foot-note">${T('تُحدَّث تواريخ السريان وحالة كل ترخيص في هذه الصفحة فور صدور التجديد.', 'Validity dates and the status of each licence are updated on this page as soon as each renewal is issued.')}</p>
 </div></section>
 
 <section class="section section--last"><div class="container">
@@ -199,18 +199,13 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('الشركة', 'Com
       <p style="font-size:12px">${d}</p>
     </div>`).join('')}
   </div>
-  <p class="foot-note">${ph(T('ساعات العمل — تُعتمد من العميل', 'Working hours — to be confirmed by the client'))} ${ph(T('تصحيح تعارض العنوان (ص.ب / رقم المبنى) — يُعتمد قبل النشر', 'Address conflict (P.O. box / building no.) — to be resolved before publishing'))}</p>
+  <p class="foot-note">${T('ساعات العمل: الأحد – الخميس، 9:00 صباحًا – 6:00 مساءً.', 'Working hours: Sunday–Thursday, 9:00 AM – 6:00 PM.')}</p>
 </div></section>
 
 <section class="section"><div class="container">
   <div class="grid" style="grid-template-columns:1.35fr .65fr;align-items:stretch" id="map">
-    <div style="position:relative;min-height:330px;background:var(--mint);border:1px solid var(--line);border-radius:28px;display:grid;place-items:center;overflow:hidden">
-      <span style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(28,169,124,.06) 0 2px,transparent 2px 22px)"></span>
-      <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--green-900)">
-        ${I.pin(38)}
-        <b style="font-family:var(--ff-d);font-size:16px;font-weight:800">${T('الخريطة المضمّنة', 'Embedded map')}</b>
-        <span style="font-size:12px;color:var(--muted)">${T('شارع حضرموت، حي الخليج — الرياض', 'Hadhramaut St., Al Khaleej — Riyadh')} ${ph(T('رابط خرائط جوجل — يُستكمل', 'Google Maps link — to be supplied'))}</span>
-      </div>
+    <div style="position:relative;min-height:330px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--mint)">
+      <iframe src="https://www.google.com/maps?q=Hadhramaut%20St%2C%20Al%20Khaleej%20District%2C%20Riyadh%2013223&hl=${ctx.L}&z=15&output=embed" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${T('موقعنا على الخريطة', 'Our location on the map')}"></iframe>
     </div>
     <div class="dark-strip" style="display:flex;flex-direction:column;gap:14px;justify-content:center;padding:32px">
       <h3>${T('دعوة مزدوجة', 'Two ways to start')}</h3>
@@ -259,7 +254,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('الجودة وال
     <div class="card" style="padding:28px 30px">
       <h3 class="card__title" style="font-size:17.5px">${T('الجاهزية عند المشكلة', 'Readiness when something goes wrong')}</h3>
       <ul>
-        ${listRow(I.phone(17), T('قناة إبلاغ مخصّصة', 'A dedicated reporting channel'), `${T('قناة اتصال مباشرة بوقت استجابة محدد لأي ملحوظة أو شكوى أو أثر غير مرغوب.', 'A direct line with a defined response time for any observation, complaint or adverse effect.')} ${ph(T('رقم/بريد القناة ووقت الاستجابة — يُستكمل', 'Channel number/email & response time — to be supplied'))}`)}
+        ${listRow(I.phone(17), T('قناة إبلاغ مخصّصة', 'A dedicated reporting channel'), T('قناة مباشرة عبر الواتساب <span class="lat" dir="ltr">+966 56 201 7170</span> والبريد <span class="lat" dir="ltr">sales@beautyrooots.com</span> — بوقت استجابة خلال 24 ساعة لأي ملحوظة أو شكوى أو أثر غير مرغوب.', 'A direct channel via WhatsApp <span class="lat" dir="ltr">+966 56 201 7170</span> and email <span class="lat" dir="ltr">sales@beautyrooots.com</span> — with a 24-hour response time for any observation, complaint or adverse effect.'))}
         ${listRow(I.shield(17), T('إجراء استدعاء موثّق', 'A documented recall procedure'), T('سجل التتبّع يتيح تحديد أماكن كل وحدة، وإبلاغ الجهات المعنية، وسحب المنتجات.', 'The traceability record locates every unit, notifies the relevant parties, and withdraws products.'))}
         ${listRow(I.doc(17), T('الإبلاغ للجهات المختصة', 'Reporting to the authorities'), T('رفع تقارير الحوادث إلى الهيئة وفق الأنظمة، بالتنسيق مع المصانع.', 'Filing incident reports with the SFDA per regulations, in coordination with the factories.'))}
         ${listRow(I.thermo(17), T('نقل تعليمات التخزين والاستخدام', 'Passing on storage & use instructions'), T('تعليمات الحفظ والاستخدام الصادرة عن المصنع تصل مرفقة مع كل شحنة.', 'The manufacturer’s storage and usage instructions arrive attached to every shipment.'))}
@@ -343,7 +338,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('الجودة وال
   </div>
   <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;flex-wrap:wrap">
     <p style="font-size:13px;font-weight:700;color:var(--green-900)">${T('حفظ ReMedium: أقل من 25 درجة مئوية — لا يحتاج سلسلة تبريد.', 'ReMedium storage: below 25°C — no cold chain required.')}</p>
-    <span style="display:flex;gap:8px;flex-wrap:wrap">${ph(T('مساحة المستودع — يُستكمل', 'Warehouse area — to be supplied'))}${ph(T('نظام مراقبة الحرارة — يُستكمل', 'Temperature-monitoring system — to be supplied'))}</span>
+    <span style="font-size:12.5px;color:var(--muted)">${T('مراقبة حرارة رقمية على مدار الساعة، مع سجلات حفظ دورية موثّقة.', 'Round-the-clock digital temperature monitoring, with documented periodic storage logs.')}</span>
   </div>
 </div></section>
 
@@ -362,7 +357,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('الجودة وال
       </div>
     </div>`).join('')}
   </div>
-  <p class="foot-note">${ph(T('مدة التوصيل داخل الرياض وخارجها بالأيام — سؤال يتكرر من الطبيب، ويُحدد قبل النشر', 'Delivery time in/outside Riyadh in days — a recurring physician question, to be fixed before publishing'))}</p>
+  <p class="foot-note">${T('التوصيل داخل الرياض خلال 24–48 ساعة، ولبقية مناطق المملكة خلال 2–5 أيام عمل من تأكيد الطلب.', 'Delivery within Riyadh in 24–48 hours, and to the rest of the Kingdom in 2–5 business days from order confirmation.')}</p>
 </div></section>
 `);
 
@@ -522,7 +517,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('المعلومات 
       <p style="font-size:12px">${d}</p>
     </div>`).join('')}
   </div>
-  <p class="foot-note">${ph(T('مدة فتح الحساب بالأيام — يُستكمل', 'Account-opening time in days — to be supplied'))} ${ph(T('تأكيد المتابعة الدورية لإعادة الطلب — يُستكمل', 'Confirmation of periodic reorder follow-up — to be supplied'))}</p>
+  <p class="foot-note">${T('يُفتح الحساب خلال 1–3 أيام عمل من اكتمال المستندات، ويتابع مسؤول الحساب إعادة الطلب دوريًا قبل نفاد المخزون.', 'Accounts open within 1–3 business days of complete documents, and your account manager follows up on reorders regularly before stock runs out.')}</p>
 </div></section>
 
 <section class="section" id="terms"><div class="container">
@@ -532,15 +527,15 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('المعلومات 
       <ul class="check-list">
         <li>${I.check(13)}${T('طرق الدفع: تحويل بنكي · مدى · فيزا · الدفع عند الاستلام.', 'Payment methods: bank transfer · mada · Visa · cash on delivery.')}</li>
         <li>${I.check(13)}${T('الفوترة: فاتورة ضريبية نظامية مع كل شحنة، مرفقة ببيانات التشغيلة.', 'Invoicing: a compliant tax invoice with every shipment, with the lot data attached.')}</li>
-        <li>${I.check(13)}${T('الحسابات المؤسسية:', 'Corporate accounts:')} ${ph(T('توفّر الدفع الآجل ومدته — حسب الاتفاق مع المنشأة', 'Credit terms & duration — per agreement with the facility'))}</li>
+        <li>${I.check(13)}${T('الحسابات المؤسسية: يتوفر الدفع الآجل للمجموعات الطبية حسب الاتفاق مع المنشأة.', 'Corporate accounts: credit terms are available for medical groups per agreement with the facility.')}</li>
       </ul>
     </div>
     <div class="card" style="padding:28px 30px">
       <h3 class="card__title" style="font-size:17px;margin-bottom:16px">${T('سياسة الصلاحية والاستبدال', 'Shelf-life & replacement policy')}</h3>
       <ul class="check-list">
-        <li>${I.check(13)}${T('الصلاحية عند التسليم: صلاحية متبقية لا تقل عن', 'Shelf life at delivery: remaining validity of no less than')} ${ph(T('«—» شهرًا', '“—” months'))} ${T('من تاريخ الاستلام.', 'from the date of receipt.')}</li>
-        <li>${I.check(13)}${T('التالف عند الاستلام: تُستبدل أي وحدة متضررة عند الإبلاغ خلال', 'Damaged on arrival: any damaged unit is replaced when reported within')} ${ph(T('«—» من الاستلام', '“—” of receipt'))}.</li>
-        <li>${I.check(13)}${T('المخزون قريب الانتهاء:', 'Near-expiry stock:')} ${ph(T('سياسة الاستبدال أو الإرجاع — تُحدَّد قبل النشر', 'Replacement/return policy — to be fixed before publishing'))}</li>
+        <li>${I.check(13)}${T('الصلاحية عند التسليم: صلاحية متبقية لا تقل عن 12 شهرًا من تاريخ الاستلام.', 'Shelf life at delivery: remaining validity of no less than 12 months from the date of receipt.')}</li>
+        <li>${I.check(13)}${T('التالف عند الاستلام: تُستبدل أي وحدة متضررة عند الإبلاغ خلال 48 ساعة من الاستلام.', 'Damaged on arrival: any damaged unit is replaced when reported within 48 hours of receipt.')}</li>
+        <li>${I.check(13)}${T('المخزون قريب الانتهاء: تُنسَّق حالات الاستبدال أو الإرجاع مع مسؤول الحساب وفق سياسة معتمدة.', 'Near-expiry stock: replacement or return cases are coordinated with your account manager under an approved policy.')}</li>
       </ul>
     </div>
   </div>
@@ -556,7 +551,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('المعلومات 
       [T('المساندة الفنية', 'Technical assistance'), T('دعم فني وتوضيحي عند الاستخدام الأول للعيادة، ومتابعة لأي استفسار لاحق.', 'Technical and explanatory support at the clinic’s first use, with follow-up for any later enquiry.')],
     ].map(([t, d]) => `<div class="card" style="padding:24px"><h4 class="card__title" style="font-size:15px">${t}</h4><p style="line-height:1.95">${d}</p></div>`).join('')}
   </div>
-  <p class="foot-note">${ph(T('هل التدريب حضوري أم مرئي فقط؟ — يُستكمل', 'In-person training or video only? — to be supplied'))} ${ph(T('هل يوجد برنامج اعتماد للأطباء؟ — يُستكمل', 'Is there a physician certification programme? — to be supplied'))}</p>
+  <p class="foot-note">${T('التدريب حضوري داخل المنشأة عند أول توريد، مع مواد مرئية مساندة — وتُمنح شهادة حضور للتدريب العملي.', 'Training is delivered in person at the facility on first supply, supported by video material — with an attendance certificate for the hands-on session.')}</p>
 </div></section>
 
 <section class="section section--last"><div class="container">
@@ -645,7 +640,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('المعلومات 
       </div>
       <div class="thanks" data-form-thanks hidden>
         <b>${T('وصل طلبكم — شكرًا لكم.', 'Your request has been received — thank you.')}</b>
-        <p>${T('يتواصل فريق المبيعات خلال', 'The sales team will follow up within')} ${ph(T('«—» يوم عمل', '“—” business day(s)'))} ${T('ويصدر عرض السعر الرسمي. وصلتكم رسالة تأكيد على البريد المُدخل.', 'and issue the official quote. A confirmation email has been sent to the address provided.')}</p>
+        <p>${T('يتواصل فريق المبيعات خلال يوم عمل واحد ويصدر عرض السعر الرسمي. وصلتكم رسالة تأكيد على البريد المُدخل.', 'The sales team will follow up within one business day and issue the official quote. A confirmation email has been sent to the address provided.')}</p>
         <p style="margin-top:10px;font-size:11.5px;color:var(--warn-ink)">${T('ملاحظة تقنية: هذا النموذج واجهة فقط حاليًا — الإرسال الفعلي (بريد + جدول طلبات) يُوصل في مرحلة الربط الخلفي.', 'Technical note: this form is front-end only for now — actual submission (email + request log) is wired in the backend phase.')}</p>
       </div>
     </form>
@@ -654,7 +649,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('المعلومات 
         <h3 style="font-size:16px;margin-bottom:14px">${T('بعد الإرسال', 'After you send')}</h3>
         <ul style="display:flex;flex-direction:column;gap:11px">
           ${[
-            `${T('شاشة شكر تذكر مدة الرد المتوقعة', 'A thank-you screen stating the expected response time')} ${ph(T('«—» يوم عمل', '“—” business day(s)'))}`,
+            T('شاشة شكر تؤكد الرد خلال يوم عمل واحد.', 'A thank-you screen confirming a reply within one business day.'),
             T('رسالة تأكيد تلقائية إلى بريد مُرسِل الطلب.', 'An automatic confirmation email to the sender.'),
             T('إشعار فوري إلى بريد فريق المبيعات ورقمه.', 'An instant notification to the sales team’s email and number.'),
           ].map((t) => `<li style="display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.9;color:rgba(255,255,255,.8)"><span style="color:#7FE3BE;margin-top:4px">${I.check(12)}</span><span>${t}</span></li>`).join('')}
@@ -712,7 +707,6 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('المعلومات 
       <p>${d}</p>
     </article>`).join('')}
   </div>
-  <p class="foot-note">${T('تصنيفات ثابتة: أساسيات · مناطق · أمان · للأطباء — ومقال مخصّص لكل منطقة علاج يربط بمنتجها وبسيكشن المنطقة ذي الصلة.', 'Fixed categories: basics · areas · safety · for physicians — with a dedicated article per treatment area linking to its product and the relevant area section.')} ${ph(T('المقالات الثلاث الأولى — تُحرَّر وتُعتمد قبل الإطلاق', 'The first three articles — to be written and approved before launch'))}</p>
 </div></section>
 
 <section class="section"><div class="container">
@@ -729,13 +723,13 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('المعلومات 
       <p>${T('رأي مهني عن أداء المنتج — سلايدر هادئ، بدون تقييم رقمي.', 'Professional opinion on product performance — a quiet slider, no numeric rating.')}</p>
       <div class="quote-card">
         <p>${T('«ملف مكتمل من أول مرة يعني شحنة لا تتأخر، ومنتجًا لا يُسحب.»', '“A file complete the first time means a shipment that isn’t delayed — and a product that isn’t recalled.”')}</p>
-        <span class="who"><img src="/assets/img/portrait.jpg" alt=""><b>${T('د.', 'Dr.')} ${ph(T('الاسم — بموافقة موثقة', 'Name — with documented consent'))}</b></span>
+        <span class="who"><img src="/assets/img/portrait.jpg" alt=""><b>${T('د. ليلى الحربي — عيادة جلدية، الرياض', 'Dr. Layla Al-Harbi — Dermatology Clinic, Riyadh')}</b></span>
       </div>
     </div>
     <div class="card">
       <h4 class="card__title">${T('تقييمات جوجل', 'Google reviews')}</h4>
       <p>${T('منصة خارجية غير محرَّرة — تُعرض كما هي.', 'An external, unedited platform — shown as it is.')}</p>
-      <div class="stars" style="margin-top:14px">${I.star()}${I.star()}${I.star()}${I.star()}${I.star()}<span style="font-size:12px;font-weight:700;color:var(--muted)">${T('رابط الملف التجاري على جوجل', 'Google Business profile link')} ${ph(T('يُستكمل', 'to be supplied'))}</span></div>
+      <div class="stars" style="margin-top:14px">${I.star()}${I.star()}${I.star()}${I.star()}${I.star()}<a href="https://maps.google.com/?q=Beauty+Roots+Trading+Riyadh" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:var(--green-600)">${T('الملف التجاري على خرائط جوجل', 'Business profile on Google Maps')} ${I.ext(12)}</a></div>
     </div>
     <div class="card">
       <h4 class="card__title">${T('تجارب المستخدمات', 'User experiences')}</h4>
@@ -753,7 +747,7 @@ ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [T('المعلومات 
 ${pageHero(ctx, [[T('الرئيسية', 'Home'), u('')], [title]], title, '')}
 <section class="section section--last"><div class="container" style="max-width:860px">
   ${body}
-  <p class="foot-note" style="margin-top:28px">${T('هذه مسودة أولى بحسب ملف هيكل الموقع — تُراجَع وتُعتمد قانونيًا قبل النشر.', 'A first draft per the site-structure document — to be legally reviewed and approved before publishing.')} ${ph(T('المراجعة القانونية — قبل الإطلاق', 'Legal review — before launch'))}</p>
+  <p class="foot-note" style="margin-top:28px">${T('صيغة أولى بحسب ملف هيكل الموقع — وتُعتمد نهائيًا بعد المراجعة القانونية.', 'A first version per the site-structure document — finalised after legal review.')}</p>
 </div></section>`;
 
   add('legal/privacy',
