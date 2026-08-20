@@ -1,8 +1,11 @@
 /* =========================================================
    ROOTS OF BEAUTY — interactions
+   Locale-aware: injected strings follow <html lang> (en / ar).
    ========================================================= */
 (function () {
   'use strict';
+
+  var IS_AR = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
 
   /* ---------- sticky header ---------- */
   var header = document.getElementById('header');
@@ -52,29 +55,89 @@
   /* ---------- interactive face map ---------- */
   /* `img` = pack shot. Placeholders for now — swap in the real ReMedium
      product photography, same 1:1 crop. `months` drives the 0–24 scale. */
-  var FACE_PRODUCTS = {
-    fine: {
-      name: 'ReMedium Fine',
-      depth: 'Superficial placement',
-      months: [9, 12],
-      img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=200&h=200&q=85'
-    },
-    mid: {
-      name: 'ReMedium Mid',
-      depth: 'Mid-depth placement',
-      months: [12, 18],
-      img: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=200&h=200&q=85'
-    },
-    subq: {
-      name: 'ReMedium Sub-Q',
-      depth: 'Deep, sub-Q placement',
-      months: [18, 24],
-      img: 'https://images.unsplash.com/photo-1631730359585-38a4935cbec4?auto=format&fit=crop&w=200&h=200&q=85'
-    }
+  var FACE_IMGS = {
+    fine: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=200&h=200&q=85',
+    mid: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=200&h=200&q=85',
+    subq: 'https://images.unsplash.com/photo-1631730359585-38a4935cbec4?auto=format&fit=crop&w=200&h=200&q=85'
+  };
+
+  var FACE_PRODUCTS = IS_AR ? {
+    fine: { name: 'ReMedium Fine', depth: 'حقن سطحي', months: [9, 12], img: FACE_IMGS.fine },
+    mid: { name: 'ReMedium Mid', depth: 'حقن متوسط العمق', months: [12, 18], img: FACE_IMGS.mid },
+    subq: { name: 'ReMedium Sub-Q', depth: 'حقن عميق تحت الجلد', months: [18, 24], img: FACE_IMGS.subq }
+  } : {
+    fine: { name: 'ReMedium Fine', depth: 'Superficial placement', months: [9, 12], img: FACE_IMGS.fine },
+    mid: { name: 'ReMedium Mid', depth: 'Mid-depth placement', months: [12, 18], img: FACE_IMGS.mid },
+    subq: { name: 'ReMedium Sub-Q', depth: 'Deep, sub-Q placement', months: [18, 24], img: FACE_IMGS.subq }
   };
   var DUR_MAX = 24; /* months — the end of the scale drawn in the popup */
 
-  var FACE_POINTS = {
+  var L = IS_AR ? {
+    duration: 'المدة المعتادة',
+    months: function (a, b) { return a + '–' + b + ' شهرًا'; },
+    scaleEnd: '24ش'
+  } : {
+    duration: 'Typical duration',
+    months: function (a, b) { return a + '&ndash;' + b + ' months'; },
+    scaleEnd: '24m'
+  };
+
+  var FACE_POINTS = IS_AR ? {
+    forehead: {
+      zone: 'أعلى الوجه',
+      title: 'خطوط الجبهة',
+      text: 'خطوط أفقية تبقى ظاهرة والوجه في وضع الراحة. تُحقن سطحيًا فيخفّ الخط دون إضافة وزن لأعلى الوجه.',
+      products: ['fine']
+    },
+    temple: {
+      zone: 'أعلى الوجه',
+      title: 'الأصداغ',
+      text: 'فراغ في منطقة الصدغ يضيّق الثلث العلوي ويجعل محيط العين يبدو مرهقًا. يُعاد بناؤه بحقن عميق داعم.',
+      products: ['subq']
+    },
+    periorbital: {
+      zone: 'محيط العين',
+      title: 'الخطوط حول العين',
+      text: 'خطوط دقيقة تتفرّع من الزاوية الخارجية للعين. الجلد هنا الأرقّ في الوجه، لذا يأخذ أخفّ جل في التشكيلة.',
+      products: ['fine']
+    },
+    cheek: {
+      zone: 'منتصف الوجه',
+      title: 'الخدود',
+      text: 'فقدان الحجم والتحديد فوق عظمة الخد. الحقن العميق هنا يعيد الدعامة التي يرتكز عليها أسفل الوجه كله.',
+      products: ['subq']
+    },
+    smile: {
+      zone: 'منتصف الوجه',
+      title: 'خطوط الابتسامة',
+      text: 'الطية الأنفية الشفوية الممتدة من الأنف إلى زاوية الفم. تُملأ بعمق متوسط فتخفّ الطية ويبقى التعبير طبيعيًا.',
+      products: ['mid']
+    },
+    lips: {
+      zone: 'أسفل الوجه',
+      title: 'الشفاه',
+      text: 'تحديد حواف الشفة، وترطيب جسمها، وتوازن النسبة بين الشفة العلوية والسفلية.',
+      products: ['mid']
+    },
+    jaw: {
+      zone: 'أسفل الوجه',
+      title: 'خط الفك',
+      text: 'زاوية فك محددة وانتقال أنظف نحو الرقبة — يُبنى بأكثر منتجات التشكيلة دعمًا.',
+      products: ['subq']
+    },
+    chin: {
+      zone: 'أسفل الوجه',
+      title: 'الذقن',
+      text: 'إبراز وتوازن الثلث السفلي. العمق المتوسط يهذّب الملامح، ويُستخدم الحقن العميق حين يحتاج الذقن إبرازًا حقيقيًا.',
+      products: ['mid', 'subq']
+    },
+    neck: {
+      zone: 'الرقبة',
+      title: 'خطوط الرقبة',
+      text: 'خطوط الرقبة الأفقية، تُعالج بأخفّ المنتجات لأن الجلد هنا رقيق ودائم الحركة.',
+      products: ['fine']
+    }
+  } : {
     forehead: {
       zone: 'Upper Face',
       title: 'Forehead Lines',
@@ -211,18 +274,18 @@
             '<i class="fpop-prod__swatch"></i>' +
           '</span>' +
           '<div class="fpop-prod__body">' +
-            '<b>' + p.name + '</b>' +
+            '<b dir="ltr">' + p.name + '</b>' +
             '<span>' + p.depth + '</span>' +
           '</div>' +
           '<div class="fpop-dur">' +
             '<div class="fpop-dur__head">' +
-              '<span>Typical duration</span>' +
-              '<b>' + p.months[0] + '&ndash;' + p.months[1] + ' months</b>' +
+              '<span>' + L.duration + '</span>' +
+              '<b>' + L.months(p.months[0], p.months[1]) + '</b>' +
             '</div>' +
             '<div class="fpop-dur__track">' +
               '<span class="fpop-dur__fill" style="left:' + from + '%;right:' + (100 - to) + '%"></span>' +
             '</div>' +
-            '<div class="fpop-dur__scale"><i>0</i><i>6</i><i>12</i><i>18</i><i>24m</i></div>' +
+            '<div class="fpop-dur__scale"><i>0</i><i>6</i><i>12</i><i>18</i><i>' + L.scaleEnd + '</i></div>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -347,7 +410,43 @@
   }
 
   /* ---------- testimonials slider ---------- */
-  var DATA = [
+  var DATA = IS_AR ? [
+    {
+      title: 'مستندات تصمد أمام التفتيش',
+      text: '«ما أقنعنا لم يكن السعر، بل الملف الذي وصل مع الطلب: تسجيل، وتشغيلة، وصلاحية، وفاتورة — كلها في مكان واحد. حين زارنا المفتش انتهى الحديث في أربع دقائق.»',
+      name: 'د. ليلى الحربي',
+      role: 'عيادة جلدية، الرياض',
+      photo: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=700&q=85'
+    },
+    {
+      title: 'ظروف النقل مضبوطة فعلًا',
+      text: '«كنا نستلم المخزون بحرارة الغرفة دون تفسير. الآن كل توريد يصل مختومًا وموثّقًا، والمنتج يتصرف بالطريقة نفسها من علبة إلى أخرى.»',
+      name: 'د. عمر ناصر',
+      role: 'مركز تجميل، جدة',
+      photo: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=85'
+    },
+    {
+      title: 'التدريب صنع الفرق',
+      text: '«الفريق لم يسلّم صناديق فحسب: جلسوا مع حاقنينا، وشرحوا البروتوكول خطوة خطوة، وعادوا بعد شهر لمراجعة النتائج معنا.»',
+      name: 'د. هدى القحطاني',
+      role: 'عيادة جلدية وليزر، الدمام',
+      photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=85'
+    },
+    {
+      title: 'رقم واحد، وإجابة واحدة',
+      text: '«حين يطرأ سؤال عن تشغيلة أحصل على إجابة مباشرة في اليوم نفسه ومعها المستند. هذه الموثوقية تساوي أكثر من أي خصم.»',
+      name: 'د. فيصل العتيبي',
+      role: 'مدير طبي، الخبر',
+      photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=85'
+    },
+    {
+      title: 'المريضات يسألن — ونستطيع أن نريهن',
+      text: '«المريضات يبحثن عن كل شيء الآن. أن نستطيع عرض التسجيل ومصدر المنتج ينهي الشك قبل أن يبدأ.»',
+      name: 'د. نورة الشهري',
+      role: 'عيادة تجميل، الرياض',
+      photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=85'
+    }
+  ] : [
     {
       title: 'Paperwork That Survives an Inspection',
       text: '“What sold us was not the price, it was the file that came with the order. Registration, batch, expiry, invoice — all of it in one place. When the inspector visited, the conversation took four minutes.”',

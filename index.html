@@ -17,6 +17,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
+      <link rel="alternate" hreflang="en" href="/" />
+    <link rel="alternate" hreflang="ar" href="/ar/" />
+    <link rel="alternate" hreflang="x-default" href="/" />
   </head>
   <body>
     <!-- ================= SVG SPRITE ================= -->
@@ -235,55 +238,54 @@
         <nav class="nav" id="nav">
           <ul class="nav__list">
             <li class="nav__item">
-              <a href="#" class="nav__link is-active"
-                >Home <svg class="ico ico--xs"><use href="#i-chev" /></svg
-              ></a>
+              <a href="/" class="nav__link is-active">Home</a>
+            </li>
+            <li class="nav__item">
+              <a href="/en/company/about/" class="nav__link"
+                >Company <svg class="ico ico--xs"><use href="#i-chev" /></svg></a
+              >
               <ul class="dropdown">
-                <li><a href="#about">Who We Are</a></li>
-                <li><a href="#why">Why Roots of Beauty</a></li>
-                <li><a href="#process">How We Work</a></li>
+                <li><a href="/en/company/about/">About Beauty Roots</a></li>
+                <li><a href="/en/company/identity/">Legal Identity &amp; Licences</a></li>
+                <li><a href="/en/company/contact/">Contact Us</a></li>
               </ul>
             </li>
             <li class="nav__item">
-              <a href="#products" class="nav__link"
-                >Products <svg class="ico ico--xs"><use href="#i-chev" /></svg
-              ></a>
+              <a href="/en/brands/" class="nav__link"
+                >Brands &amp; Products <svg class="ico ico--xs"><use href="#i-chev" /></svg></a
+              >
               <ul class="dropdown">
-                <li><a href="#products">ReMedium Regenerative Line</a></li>
-                <li><a href="#products">HA Dermal Fillers</a></li>
-                <li><a href="#products">Professional Skincare</a></li>
+                <li><a href="/en/brands/">All brands</a></li>
+                <li><a href="/en/brands/remedium/">ReMedium — exclusive agency</a></li>
+                <li><a href="/en/brands/remedium/fine/">ReMedium Fine</a></li>
+                <li><a href="/en/brands/remedium/mid/">ReMedium Mid</a></li>
+                <li><a href="/en/brands/remedium/sub-q/">ReMedium Sub-Q</a></li>
+                <li><a href="/en/brands/ha-filler/">HA Filler</a></li>
+                <li><a href="/en/brands/#skincare-external">Skincare ↗</a></li>
               </ul>
             </li>
             <li class="nav__item">
-              <a href="#facemap" class="nav__link"
-                >Face Map <svg class="ico ico--xs"><use href="#i-chev" /></svg
-              ></a>
+              <a href="/en/quality/compliance/" class="nav__link"
+                >Quality &amp; Compliance <svg class="ico ico--xs"><use href="#i-chev" /></svg></a
+              >
               <ul class="dropdown">
-                <li><a href="#facemap">Upper Face</a></li>
-                <li><a href="#facemap">Eye Area</a></li>
-                <li><a href="#facemap">Mid Face</a></li>
-                <li><a href="#facemap">Lower Face</a></li>
+                <li><a href="/en/quality/compliance/">Compliance &amp; Vigilance</a></li>
+                <li><a href="/en/quality/supply/">Supply Chain, Storage &amp; Distribution</a></li>
+                <li><a href="/en/quality/certifications/">Certifications &amp; Accreditations</a></li>
               </ul>
             </li>
             <li class="nav__item">
-              <a href="#compare" class="nav__link"
-                >Regulatory <svg class="ico ico--xs"><use href="#i-chev" /></svg
-              ></a>
+              <a href="/en/medical/" class="nav__link"
+                >Medical Information <svg class="ico ico--xs"><use href="#i-chev" /></svg></a
+              >
               <ul class="dropdown">
-                <li><a href="#compare">Regulated Channel</a></li>
-                <li><a href="#certs">Certifications</a></li>
-                <li><a href="#why">Traceability</a></li>
+                <li><a href="/en/medical/">Medical section gate</a></li>
+                <li><a href="/en/medical/service-model/">Service Model &amp; Commercial Terms</a></li>
+                <li><a href="/en/medical/quote/">Request a Quote</a></li>
               </ul>
             </li>
             <li class="nav__item">
-              <a href="#knowledge" class="nav__link"
-                >Knowledge <svg class="ico ico--xs"><use href="#i-chev" /></svg
-              ></a>
-              <ul class="dropdown">
-                <li><a href="#knowledge">Latest Articles</a></li>
-                <li><a href="#testimonials">Practitioner Reviews</a></li>
-                <li><a href="#contact">Contact</a></li>
-              </ul>
+              <a href="/en/knowledge/" class="nav__link">Knowledge</a>
             </li>
           </ul>
         </nav>
@@ -295,7 +297,8 @@
           <button class="icon-btn icon-btn--light" aria-label="Search">
             <svg class="ico"><use href="#i-search" /></svg>
           </button>
-          <a href="#contact" class="btn btn--pill-white">
+          <a href="/ar/" lang="ar" dir="rtl" style="display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:700;color:#0C1A14;background:#fff;box-shadow:0 8px 24px -12px rgba(0,0,0,.25)">عربي</a>
+          <a href="/en/medical/quote/" class="btn btn--pill-white">
             <span>Request a Quote</span>
             <i class="btn__circle"
               ><svg class="ico ico--sm"><use href="#i-arrow-ur" /></svg
@@ -339,7 +342,7 @@
           </h1>
 
           <div class="hero__cta">
-            <a href="#contact" class="btn btn--dark">
+            <a href="/en/medical/quote/" class="btn btn--dark">
               <span>Request a Quote</span>
               <i class="btn__circle btn__circle--green"
                 ><svg class="ico ico--sm"><use href="#i-arrow-ur" /></svg
@@ -554,7 +557,7 @@
                 </p>
               </div>
             </div>
-            <a href="#why" class="btn btn--green btn--sm">
+            <a href="/en/company/about/" class="btn btn--green btn--sm">
               <span>More About Us</span>
               <i class="btn__circle btn__circle--white btn__circle--sm"
                 ><svg class="ico ico--xs"><use href="#i-arrow-r" /></svg
@@ -663,7 +666,7 @@
         </div>
 
         <div class="services__cta">
-          <a href="#contact" class="btn btn--green">
+          <a href="/en/brands/" class="btn btn--green">
             <span>View Full Catalogue</span>
             <i class="btn__circle btn__circle--white"
               ><svg class="ico ico--sm"><use href="#i-arrow-ur" /></svg
@@ -902,7 +905,7 @@
               <h3 class="fpop__title" id="fpopTitle">Forehead Lines</h3>
               <p class="fpop__text" id="fpopText"></p>
               <div class="fpop__prods" id="fpopProds"></div>
-              <a href="#products" class="fpop__link"
+              <a href="/en/brands/remedium/" class="fpop__link"
                 >See it in the catalogue
                 <svg class="ico ico--xs"><use href="#i-arrow-ur" /></svg
               ></a>
@@ -1478,7 +1481,7 @@
                 alt="Verifying registration"
               />
               <span class="post__date"><b>25</b><small>Aug</small></span>
-              <a href="#" class="post__btn" aria-label="Read"
+              <a href="/en/knowledge/" class="post__btn" aria-label="Read"
                 ><svg class="ico ico--sm"><use href="#i-arrow-ur" /></svg
               ></a>
             </div>
@@ -1503,7 +1506,7 @@
                 alt="Cold chain storage"
               />
               <span class="post__date"><b>30</b><small>Aug</small></span>
-              <a href="#" class="post__btn" aria-label="Read"
+              <a href="/en/knowledge/" class="post__btn" aria-label="Read"
                 ><svg class="ico ico--sm"><use href="#i-arrow-ur" /></svg
               ></a>
             </div>
@@ -1517,7 +1520,7 @@
               >
             </div>
             <h3 class="post__title">
-              <a href="#"
+              <a href="/en/knowledge/"
                 >Cold Chain: Why Storage Temperature Changes Your Result</a
               >
             </h3>
@@ -1530,7 +1533,7 @@
                 alt="Product science"
               />
               <span class="post__date"><b>08</b><small>Sep</small></span>
-              <a href="#" class="post__btn" aria-label="Read"
+              <a href="/en/knowledge/" class="post__btn" aria-label="Read"
                 ><svg class="ico ico--sm"><use href="#i-arrow-ur" /></svg
               ></a>
             </div>
@@ -1544,7 +1547,7 @@
               >
             </div>
             <h3 class="post__title">
-              <a href="#"
+              <a href="/en/knowledge/"
                 >Polynucleotides Explained: What ReMedium Actually Does</a
               >
             </h3>
@@ -1560,7 +1563,7 @@
           <div class="footer__cta">
             <h2>Two Ways To Start <br />With Roots of Beauty</h2>
             <div class="footer__ctas">
-              <a href="#" class="cta-box">
+              <a href="/en/medical/quote/" class="cta-box">
                 <span class="cta-box__tag">For Facilities</span>
                 <strong>Request a Quote</strong>
                 <p>
@@ -1570,7 +1573,7 @@
                   ><svg class="ico ico--sm"><use href="#i-arrow-ur" /></svg
                 ></i>
               </a>
-              <a href="#" class="cta-box cta-box--alt">
+              <a href="https://wa.me/966562017170" class="cta-box cta-box--alt">
                 <span class="cta-box__tag">For the Public</span>
                 <strong>Ask Your Doctor</strong>
                 <p>The questions to ask so you know the product is genuine.</p>
@@ -1584,11 +1587,11 @@
           <div class="footer__col">
             <h5>Company</h5>
             <ul>
-              <li><a href="#about">Who We Are</a></li>
-              <li><a href="#products">Brands &amp; Products</a></li>
+              <li><a href="/en/company/about/">Who We Are</a></li>
+              <li><a href="/en/brands/">Brands &amp; Products</a></li>
               <li><a href="#facemap">Face Map</a></li>
-              <li><a href="#compare">Regulated Channel</a></li>
-              <li><a href="#knowledge">Knowledge Center</a></li>
+              <li><a href="/en/quality/compliance/">Regulated Channel</a></li>
+              <li><a href="/en/knowledge/">Knowledge Center</a></li>
             </ul>
           </div>
 
